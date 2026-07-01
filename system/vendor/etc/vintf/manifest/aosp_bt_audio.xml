@@ -1,0 +1,12 @@
+<manifest version="1.0" type="device">
+    <!-- AOSP standard Bluetooth audio HAL - this is what the GSI Bluetooth stack expects -->
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.audio</name>
+        <fqname>IBluetoothAudioProviderFactory/default</fqname>
+    </hal>
+    <!-- Samsung's proprietary BT audio HAL (keep for compatibility) -->
+    <hal format="aidl">
+        <name>vendor.samsung.hardware.bluetooth.audio</name>
+        <fqname>ISehBluetoothAudioProviderFactory/default</fqname>
+    </hal>
+</manifest>

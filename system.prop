@@ -1,0 +1,7 @@
+# Clear unsupported BT features (not toggleable in phh app)
+persist.sys.bt.unsupported.ogfeatures=
+persist.sys.bt.unsupported.lefeatures=
+persist.sys.bt.unsupported.states=
+
+# Force A2DP offload enabled (NOT in phh app toggles)
+persist.vendor.bt.a2dp_offload_cap=sbc-aac

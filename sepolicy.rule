@@ -1,0 +1,25 @@
+# Allow Bluetooth audio HAL communication
+allow hal_bluetooth_audio bluetooth_data_file dir { open read write search }
+allow hal_bluetooth_audio bluetooth_data_file file { open read write }
+allow hal_bluetooth_audio audio_data_file fifo_file { write read }
+allow hal_bluetooth_audio self capability net_admin
+
+# Allow AOSP BT audio service to register
+allow hal_bluetooth_audio hal_bluetooth_audio_tm hwservice_manager { find }
+allow hal_bluetooth_audio hal_bluetooth_audio_tm binder { call transfer }
+
+# Allow audioserver to access BT audio HAL
+allow audioserver hal_bluetooth_audio_tm hwservice_manager { find }
+allow audioserver hal_bluetooth_audio_tm binder { call }
+
+# Allow Bluetooth stack to connect to BT audio HAL
+allow bluetooth hal_bluetooth_audio_tm hwservice_manager { find }
+allow bluetooth hal_bluetooth_audio_tm binder { call transfer }
+
+# Samsung-specific SEH audio interface
+allow hal_bluetooth_audio vendor_samsung_hardware_bluetooth_audio_tm hwservice_manager { find }
+allow hal_bluetooth_audio vendor_samsung_hardware_bluetooth_audio_tm binder { call transfer }
+
+# Allow all users to access BT audio properties
+allow untrusted_app bluetooth_prop property_service { set }
+allow system_app bluetooth_prop property_service { set }

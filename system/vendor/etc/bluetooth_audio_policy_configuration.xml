@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<audioPolicyConfiguration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <modules>
+        <module name="bluetooth" halVersion="2.0">
+            <attachedDevices>
+                <item>BLUETOOTH_SPEAKER</item>
+            </attachedDevices>
+            <devicePorts>
+                <devicePort tagName="BLUETOOTH_SPEAKER" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER" role="source">
+                    <profile name="" address="00:00:00:00:00:00"/>
+                </devicePort>
+                <devicePort tagName="BLUETOOTH_HEADPHONES" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES" role="source">
+                    <profile name="" address="00:00:00:00:00:00"/>
+                </devicePort>
+                <devicePort tagName="BEACON" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP" role="source">
+                    <profile name="" address="00:00:00:00:00:00"/>
+                </devicePort>
+                <devicePort tagName="BLUETOOTH_MIC" type="AUDIO_DEVICE_IN_BLUETOOTH_A2DP" role="sink">
+                    <profile name="" address="00:00:00:00:00:00"/>
+                </devicePort>
+            </devicePorts>
+            <mixPorts>
+                <mixPort name="a2dp output">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="44100,48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+                <mixPort name="a2dp input">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,16000,44100,48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO"/>
+                </mixPort>
+            </mixPorts>
+            <routes>
+                <route type="mix" sink="a2dp output"
+                       sources="BLUETOOTH_SPEAKER,BLUETOOTH_HEADPHONES,BEACON"/>
+                <route type="mix" sink="a2dp input"
+                       sources="BLUETOOTH_MIC"/>
+            </routes>
+        </module>
+    </modules>
+</audioPolicyConfiguration>
